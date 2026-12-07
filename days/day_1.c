@@ -2103,7 +2103,7 @@ void get_three_most_frequent_numbers(const int* arr, const size_t arr_length, in
             second_amount = counter.counter;
             *second = counter.number;
         }
-        else if(counter.counter > third_amount)
+        else if (counter.counter > third_amount)
         {
             third_amount = counter.counter;
             *third = counter.number;
