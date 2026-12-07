@@ -7,6 +7,8 @@
 
 #define LENGTH(arr) sizeof(arr) / sizeof((arr)[0])
 
+#define GREATEST_INT 0xFFFFFFFF
+
 // ------------------------------------------------------------------------
 // STRUCTS
 // ------------------------------------------------------------------------
@@ -2002,6 +2004,18 @@ size_t get_counter_map(number_counter**, const int*, const size_t);
  */
 void get_three_most_frequent_numbers(const int*, const size_t, int*, int*, int*);
 
+/**
+ * @brief Gets the three lest common numbers in the given array
+ * @param arr Array of numbers
+ * @param arr_length Array's length
+ * @param first The lest frequent number in the array
+ * @param second The second lest frequent number in the array
+ * @param third The third lest frequent number in the array
+ * @pre arr_length >= 0
+ * @author Álvaro Fernández Barrero
+ */
+void get_three_lest_frequent_numbers(const int*, const size_t, int*, int*, int*);
+
 // ------------------------------------------------------------------------
 // MAIN
 // ------------------------------------------------------------------------
@@ -2016,6 +2030,13 @@ int main(int argc, char **argv)
 
     printf(
         "The most frequest IDs are \x1b[31m%d\x1b[0m, \x1b[31m%d\x1b[0m and \x1b[31m%d\x1b[0m and their product is \x1b[32m%d\x1b[0m.\n",
+        first, second, third, first * second * third
+    );
+
+    get_three_lest_frequent_numbers(ids, LENGTH(ids), &first, &second, &third);
+
+    printf(
+        "The lest frequest IDs are \x1b[31m%d\x1b[0m, \x1b[31m%d\x1b[0m and \x1b[31m%d\x1b[0m and their product is \x1b[32m%d\x1b[0m.\n",
         first, second, third, first * second * third
     );
     
@@ -2104,6 +2125,57 @@ void get_three_most_frequent_numbers(const int* arr, const size_t arr_length, in
             *second = counter.number;
         }
         else if (counter.counter > third_amount)
+        {
+            third_amount = counter.counter;
+            *third = counter.number;
+        }
+    }
+
+    free(counter_map);
+}
+
+void get_three_lest_frequent_numbers(const int* arr, const size_t arr_length, int* first, int* second, int* third)
+{
+    if (arr_length <= 0)
+        return;
+    
+    number_counter* counter_map = NULL;
+    size_t map_size = get_counter_map(&counter_map, arr, arr_length);
+
+    if (counter_map == NULL)
+    {
+        printf("\x1b[31mCannot create the counter map, therefore the program cannot run\x1b[0m");
+        return;
+    }
+
+    unsigned int first_amount = GREATEST_INT;
+    unsigned int second_amount = GREATEST_INT;
+    unsigned int third_amount = GREATEST_INT;
+
+    for (size_t i = 0; i < map_size; i++)
+    {
+        number_counter counter = counter_map[i];
+
+        if (counter.counter < first_amount)
+        {
+            third_amount = second_amount;
+            *third = *second;
+
+            second_amount = first_amount;
+            *second = *first;
+
+            first_amount = counter.counter;
+            *first = counter.number;
+        }
+        else if (counter.counter < second_amount)
+        {
+            third_amount = second_amount;
+            *third = *second;
+
+            second_amount = counter.counter;
+            *second = counter.number;
+        }
+        else if (counter.counter < third_amount)
         {
             third_amount = counter.counter;
             *third = counter.number;
