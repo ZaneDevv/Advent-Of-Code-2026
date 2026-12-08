@@ -16,7 +16,12 @@ day_2: ./days/day_2.c
 	@./runnable.exe
 	@make clean
 
+day_3: ./days/day_3.c
+	@gcc ./days/day_3.c -o ./runnable.exe
+	@./runnable.exe
+	@make clean
+
 clean: ./runnable.exe
 	@rm ./runnable.exe
 
-.PHONY: all, clean, day_1, day_2
+.PHONY: all, clean, day_1, day_2, day_3
