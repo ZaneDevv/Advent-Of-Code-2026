@@ -17,7 +17,7 @@ const size_t waypoints_amount = sizeof(waypoints) - 1;
 // ------------------------------------------------------------------------
 
 /**
- * Gets the index position of the given waypoint by its character symbol
+ * @brief Gets the index position of the given waypoint by its character symbol
  * @param character Waypoint character to look for
  * @return The waypoint's index
  * @author Álvaro Fernández Barrero
@@ -25,7 +25,7 @@ const size_t waypoints_amount = sizeof(waypoints) - 1;
 size_t get_waypoint_index_by_character(char);
 
 /**
- * Computes the total distance travelled by the robot according to its program
+ * @brief Computes the total distance travelled by the robot according to its program
  * @param program Robot's program
  * @return The total distance travelled by the roblox
  * @author Álvaro Fernández Barrero
@@ -33,14 +33,14 @@ size_t get_waypoint_index_by_character(char);
 size_t compute_travelled_distance(const char*);
 
 /**
- * Sorts the given program to ensure the greatest distances
+ * @brief Sorts the given program to ensure the greatest distances
  * @param program Robot's program
  * @author Álvaro Fernández Barrero
  */
 void sort_program_for_greatest_distances(char*);
 
 /**
- * Measures the distance between the two given waypoints
+ * @brief Measures the distance between the two given waypoints
  * @param waypoint_first First waypoint
  * @param waypoint_second Second waypoint
  * @return The distance between these two given waypoints

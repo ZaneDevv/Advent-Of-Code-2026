@@ -161,8 +161,20 @@ const char forest[FOREST_DIMENSIONS][FOREST_DIMENSIONS] = {
 // METHODS DECLARATION
 // ------------------------------------------------------------------------
 
+/**
+ * @brief Counts the tree squares found in the forest
+ * @author Álvaro Fernández Barrero
+ */
 size_t count_tree_squares_in_forest();
 
+/**
+ * @brief Counts the tree squares found given its top left corner coordinate
+ * @param i First axis coordinate
+ * @param j First axis coordinate
+ * @pre i < FOREST_DIMENSIONS
+ * @pre j < FOREST_DIMENSIONS
+ * @author Álvaro Fernández Barrero
+ */
 size_t count_squares_from_left_top_corner(int, int);
 
 // ------------------------------------------------------------------------
