@@ -117,7 +117,7 @@ void sort_program_for_greatest_distances(char* program)
         char current_waypoint_i = program[i];
         size_t distance_previous_i = measure_waypoints_distance(previous_waypoint, current_waypoint_i);
 
-        for (size_t j = 0; j < program_length; j++)
+        for (size_t j = i; j < program_length; j++)
         {
             char current_waypoint_j = program[j];
 
