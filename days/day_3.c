@@ -183,7 +183,7 @@ size_t count_squares_from_left_top_corner(int, int);
 
 int main(int argc, char **argv)
 {
-    printf("The are \x1b[32m%lld\x1b[0m tree squares found in the forest", count_tree_squares_in_forest());
+    printf("The are \x1b[32m%lld\x1b[0m tree squares found in the forest\n.", count_tree_squares_in_forest());
     return 0;
 }
 

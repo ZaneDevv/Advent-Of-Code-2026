@@ -58,7 +58,7 @@ int main(int argc, char **argv)
     memccpy(program, robot_program, 0, sizeof(robot_program));
     sort_program_for_greatest_distances(program);
 
-    printf("The total distance by the robot according to the program is \x1b[32m%lld\x1b[0m", compute_travelled_distance(program));
+    printf("The total distance by the robot according to the program is \x1b[32m%lld\x1b[0m.", compute_travelled_distance(program));
     
     return 0;
 }

@@ -1,10 +1,12 @@
 MAKEFLAGS += --no-print-directory
 
 all: ./days/day_1.c
-	@echo DAY 1:
+	@printf 'DAY 1:\n'
 	@make day_1
-	@echo "" && echo DAY 2:
+	@printf '\nDAY 2:\n'
 	@make day_2
+	@printf '\n\nDAY 3:\n'
+	@make day_3
 
 day_1: ./days/day_1.c
 	@gcc ./days/day_1.c -o ./runnable.exe
